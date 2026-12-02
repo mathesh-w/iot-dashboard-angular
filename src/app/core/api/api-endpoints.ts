@@ -19,5 +19,11 @@ export const API_ENDPOINTS = {
         types: '/sensor-types',
         readings: '/sensor/readings',
         stats: '/sensor/stats'
+    },
+
+    user: {
+        login: '/login',
+        logout: '/logout',
+        createUser: '/create-user',
     }
 } as const;

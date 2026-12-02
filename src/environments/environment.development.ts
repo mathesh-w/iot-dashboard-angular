@@ -1,4 +1,4 @@
 export const environment = {
-    prodcution: false,
+    production: false,
     apiUrl: 'http://my-dev-url',
 };

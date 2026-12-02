@@ -1,0 +1,55 @@
+
+<div class="flex w-full flex-col gap-1.5">
+  @if (label()) {
+    <label
+      [for]="id() || name()"
+      class="text-sm font-medium text-text"
+    >
+      {{ label() }}
+
+      @if (required()) {
+        <span class="text-danger" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <select
+    [id]="id() || name()"
+    [name]="name()"
+    [value]="value()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [attr.aria-invalid]="error() ? 'true' : null"
+    (change)="onChange($event)"
+    class="w-full rounded-lg border bg-surface px-3 py-2.5
+           text-sm text-text outline-none transition
+           focus:border-primary focus:ring-2 focus:ring-primary/15
+           disabled:cursor-not-allowed disabled:bg-surface-muted
+           disabled:opacity-60"
+    [class.border-danger]="!!error()"
+    [class.border-border]="!error()"
+  >
+    <option value="" disabled>
+      {{ placeholder() }}
+    </option>
+
+    @for (option of options(); track option.value) {
+      <option
+        [value]="option.value"
+        [disabled]="option.disabled ?? false"
+      >
+        {{ option.label }}
+      </option>
+    }
+  </select>
+
+  @if (error()) {
+    <p class="text-xs text-danger" role="alert">
+      {{ error() }}
+    </p>
+  } @else if (hint()) {
+    <p class="text-xs text-text-muted">
+      {{ hint() }}
+    </p>
+  }
+</div>

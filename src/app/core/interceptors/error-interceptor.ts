@@ -9,6 +9,11 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(req).pipe(
     catchError((err: HttpErrorResponse) => {
+
+      if (err.status === 401) {
+        // want redirect to login if token empty or token expired
+      }
+
       logger.error('HTTP Error: ', {
         url: req.url,
         status: err.status,

@@ -1,0 +1,54 @@
+
+<div class="flex w-full flex-col gap-1.5">
+  @if (label()) {
+    <label
+      [for]="id() || name()"
+      class="text-sm font-medium text-text"
+    >
+      {{ label() }}
+
+      @if (required()) {
+        <span class="text-danger" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <input
+    [id]="id() || name()"
+    [type]="type()"
+    [name]="name()"
+    [placeholder]="placeholder()"
+    [value]="value()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readOnly]="readonly()"
+    [attr.aria-invalid]="error() ? 'true' : null"
+    [attr.aria-describedby]="error() ? (id() || name()) + '-error' : hint() ? (id() || name()) + '-hint' : null"
+    (input)="onInput($event)"
+    class="w-full rounded-lg border bg-surface px-3 py-2.5
+           text-sm text-text outline-none transition
+           placeholder:text-text-muted
+           focus:border-primary focus:ring-2 focus:ring-primary/15
+           disabled:cursor-not-allowed disabled:bg-surface-muted
+           disabled:opacity-60"
+    [class.border-danger]="!!error()"
+    [class.border-border]="!error()"
+  />
+
+  @if (error()) {
+    <p
+      [id]="(id() || name()) + '-error'"
+      class="text-xs text-danger"
+      role="alert"
+    >
+      {{ error() }}
+    </p>
+  } @else if (hint()) {
+    <p
+      [id]="(id() || name()) + '-hint'"
+      class="text-xs text-text-muted"
+    >
+      {{ hint() }}
+    </p>
+  }
+</div>

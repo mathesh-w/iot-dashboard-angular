@@ -1,0 +1,32 @@
+
+<label class="flex items-center justify-between gap-4">
+  <span class="min-w-0">
+    <span class="block text-sm font-medium text-[#201D33]">
+      {{ label() }}
+    </span>
+
+    @if (description()) {
+      <span class="mt-1 block text-sm text-[#6F7085]">
+        {{ description() }}
+      </span>
+    }
+  </span>
+
+  <span class="relative inline-flex shrink-0 items-center">
+    <input
+      type="checkbox"
+      class="peer sr-only"
+      [checked]="checked()"
+      [disabled]="disabled()"
+      (change)="onToggle($event)"
+    />
+
+    <span
+      class="h-6 w-11 rounded-full bg-slate-300 transition-colors peer-checked:bg-[#6B42F5] peer-focus-visible:ring-2 peer-focus-visible:ring-[#6B42F5] peer-focus-visible:ring-offset-2 peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+    ></span>
+
+    <span
+      class="pointer-events-none absolute left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-5"
+    ></span>
+  </span>
+</label>

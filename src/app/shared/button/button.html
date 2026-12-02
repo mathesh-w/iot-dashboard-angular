@@ -1,0 +1,33 @@
+
+<button
+  [type]="type()"
+  [disabled]="disabled() || loading()"
+  [class]="'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 ' + buttonClasses()"
+  (click)="onClick($event)"
+>
+  @if (loading()) {
+    <span>Loading...</span>
+  } @else {
+    @if (iconPosition() === 'left') {
+      @switch (icon()) {
+        @case ('plus') { <svg lucidePlus></svg> }
+        @case ('save') { <svg lucideSave></svg> }
+        @case ('trash') { <svg lucideTrash></svg> }
+        @case ('search') { <svg lucideSearch></svg> }
+        @case ('arrow-right') { <svg lucideArrowRight></svg> }
+      }
+    }
+
+    <ng-content></ng-content>
+
+    @if (iconPosition() === 'right') {
+      @switch (icon()) {
+        @case ('plus') { <svg lucidePlus></svg> }
+        @case ('save') { <svg lucideSave></svg> }
+        @case ('trash') { <svg lucideTrash></svg> }
+        @case ('search') { <svg lucideSearch></svg> }
+        @case ('arrow-right') { <svg lucideArrowRight></svg> }
+      }
+    }
+  }
+</button>

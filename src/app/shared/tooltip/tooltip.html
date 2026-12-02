@@ -1,0 +1,30 @@
+
+<span class="group relative inline-flex items-center">
+  <ng-content />
+
+  <span
+    role="tooltip"
+    class="pointer-events-none absolute z-50 w-max max-w-56 rounded-lg bg-[#201D33] px-3 py-2 text-xs leading-5 text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+    [class.bottom-full]="position() === 'top'"
+    [class.left-1/2]="position() === 'top'"
+    [class.-translate-x-1/2]="position() === 'top'"
+    [class.mb-2]="position() === 'top'"
+
+    [class.top-full]="position() === 'bottom'"
+    [class.mt-2]="position() === 'bottom'"
+    [class.left-1/2]="position() === 'bottom'"
+    [class.-translate-x-1/2]="position() === 'bottom'"
+
+    [class.right-full]="position() === 'left'"
+    [class.mr-2]="position() === 'left'"
+    [class.top-1/2]="position() === 'left'"
+    [class.-translate-y-1/2]="position() === 'left'"
+
+    [class.left-full]="position() === 'right'"
+    [class.ml-2]="position() === 'right'"
+    [class.top-1/2]="position() === 'right'"
+    [class.-translate-y-1/2]="position() === 'right'"
+  >
+    {{ text() }}
+  </span>
+</span>
